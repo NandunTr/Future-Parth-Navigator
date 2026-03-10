@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results | Future Parth</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background element purely for aesthetic -->
+    <div class="page-bg-blob"></div>
+
+    <main class="container">
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; margin-bottom: 1rem; width: 100%;">
+            <a href="index.html" class="secondary-btn"
+                style="margin-bottom: 0; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Back to Search
+            </a>
+
+            <div class="user-profile-icon" onclick="window.location.href='login.html'"
+                style="cursor: pointer; background: var(--c-white); border-radius: 50%; width: 45px; height: 45px; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: all 0.2s;"
+                onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 16px rgba(0,0,0,0.1)';"
+                onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.05)';">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--c-blue)" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+        </div>
+
+        <header class="hero"
+            style="text-align: center; margin: 3rem auto; display: flex; flex-direction: column; align-items: center;">
+            <h1 class="hero-title" style="margin-bottom: 0.5rem;">Your <span class="highlight">Opportunities</span></h1>
+            <p id="search-summary" style="font-size: 1.15rem; color: #666; max-width: 800px; text-align: center;">
+                Loading
+                your results...</p>
+        </header>
+
+        <section id="results-section" class="results-container">
+            <div class="results-header" style="text-align: center; margin-bottom: 2rem;">
+                <h2 id="results-count">Analyzing data...</h2>
+            </div>
+            <div id="results-grid" class="cards-grid">
+                <!-- Cards will be injected here via JS -->
+            </div>
+        </section>
+    </main>
+    <!-- Floating Comparison Bar -->
+    <div id="compare-bar" class="compare-floating-bar" style="display: none;">
+        <div>
+            <strong>Comparing: </strong> <span id="compare-count">0</span>/3 Programs
+        </div>
+        <div>
+            <button class="btn-primary" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;"
+                onclick="openCompareModal()">Compare Now</button>
+            <button class="btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem; margin-left: 0.5rem;"
+                onclick="clearCompare()">Clear</button>
+        </div>
+    </div>
+
+    <!-- Comparison Modal -->
+    <div id="compare-modal" class="modal-overlay">
+        <div class="modal-content expanded-modal" style="max-width: 1000px;">
+            <div class="modal-header">
+                <h3>Side-by-Side Comparison</h3>
+                <button class="close-btn" onclick="closeCompareModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body-container" id="compare-modal-body" style="padding-top: 1rem;">
+                <!-- Comparison Table Injected Here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="results.js"></script>
+</body>
+
+</html>

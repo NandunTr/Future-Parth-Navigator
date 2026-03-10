@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Future Parth</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Existing Shared Styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Specific Admin Styles -->
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <!-- Login Overlay -->
+    <div id="admin-login-overlay" class="admin-login-overlay">
+        <div class="glass-panel" style="max-width: 400px; width: 90%; padding: 3rem;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--c-blue)" stroke-width="2"
+                    style="margin-bottom: 1rem;">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <h2 style="font-size: 1.8rem; color: var(--c-dark);">Admin Access</h2>
+            </div>
+            <form id="admin-login-form">
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label>Username</label>
+                    <input type="text" id="admin-user" class="clean-input" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 2rem;">
+                    <label>Password</label>
+                    <input type="password" id="admin-pass" class="clean-input" required>
+                </div>
+                <button type="submit" class="btn-auth" style="width: 100%;">Unlock Dashboard</button>
+                <div id="login-error"
+                    style="color: #ef4444; font-size: 0.9rem; margin-top: 1rem; text-align: center; display: none;">
+                    Invalid credentials.</div>
+            </form>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="index.html" style="color: var(--c-greige); text-decoration: none; font-size: 0.9rem;">Return to
+                    Homepage</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Application -->
+    <div id="admin-app" class="admin-app hidden">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-brand">
+                BalanceCX
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar">JK</div>
+                <div class="profile-info">
+                    <div class="profile-name">Josh Keeler</div>
+                    <div class="profile-role">admin</div>
+                </div>
+                <!-- Chevron down icon -->
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"
+                    style="margin-left: auto;">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li><a href="#" class="nav-item active" data-view="overview">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        Overview
+                    </a></li>
+                <li><a href="#" class="nav-item" data-view="manage-degrees">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        Manage Degree Programs
+                    </a></li>
+                <li><a href="#" class="nav-item" data-view="add-degree">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Add New Program
+                    </a></li>
+                <li style="margin-top: auto; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 1rem;">
+                    <a href="#" id="logout-btn" class="nav-item" style="color: #ef4444;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Secure Logout
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="admin-main">
+            <!-- Topbar Context (Overlapping style) -->
+            <header class="admin-topbar">
+                <button class="topbar-back-btn" onclick="window.location.href='index.html'">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <div class="topbar-title-group">
+                    <h1 id="view-title" class="topbar-title">Main Dashboard</h1>
+                    <span class="topbar-badge">Future Parth System</span>
+                </div>
+            </header>
+
+            <div class="admin-content-pills">
+                <!-- VIEW 1: OVERVIEW -->
+                <section id="view-overview" class="admin-view active">
+                    <div class="overview-grid">
+
+                        <!-- Left Pane: Top contributing factors mockup -->
+                        <div class="ref-card" style="margin-bottom: 0;">
+                            <div class="ref-card-header">
+                                System Health Events
+                                <span class="factor-badge"
+                                    style="background:var(--adm-bg); color:var(--adm-text-grey);">All Systems</span>
+                            </div>
+
+                            <div class="factor-row" style="border-top: 1px dashed var(--adm-border); margin-top: 1rem;">
+                                <div class="factor-left">
+                                    <div class="factor-icon">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <polyline points="12 6 12 12 16 14"></polyline>
+                                        </svg>
+                                    </div>
+                                    <span class="factor-title">Database Sync Initiated</span>
+                                    <span class="factor-badge">Normal</span>
+                                </div>
+                                <span class="factor-time">Today, 10:30 am</span>
+                            </div>
+
+                            <div class="factor-row">
+                                <div class="factor-left">
+                                    <div class="factor-icon">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                            <polyline points="14 2 14 8 20 8"></polyline>
+                                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                                            <polyline points="10 9 9 9 8 9"></polyline>
+                                        </svg>
+                                    </div>
+                                    <span class="factor-title">New Course Added: Web Engineering</span>
+                                    <span class="factor-badge" style="background:#DCFCE7; color:#166534;">Update</span>
+                                </div>
+                                <span class="factor-time">Yesterday, 4:15 pm</span>
+                            </div>
+
+                            <div class="factor-row">
+                                <div class="factor-left">
+                                    <div class="factor-icon" style="color:#EF4444;">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <polygon
+                                                points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2">
+                                            </polygon>
+                                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                        </svg>
+                                    </div>
+                                    <span class="factor-title">Backend Server Unreachable</span>
+                                    <span class="factor-badge"
+                                        style="background:#FEE2E2; color:#B91C1C;">Critical</span>
+                                </div>
+                                <span class="factor-time">Mar 8, 11:30 pm</span>
+                            </div>
+                        </div>
+
+                        <!-- Right Pane: Map Mockup -->
+                        <div class="ref-card" style="margin-bottom: 0; display:flex; flex-direction:column;">
+                            <div class="ref-card-header">
+                                System Distribution
+                                <div style="display:flex; gap:0.5rem;">
+                                    <button class="btn-chevron"><svg width="16" height="16" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="15 18 9 12 15 6"></polyline>
+                                        </svg></button>
+                                    <button class="btn-chevron"><svg width="16" height="16" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="9 18 15 12 9 6"></polyline>
+                                        </svg></button>
+                                </div>
+                            </div>
+                            <div
+                                style="flex:1; background:#F9FAFB; border-radius:8px; border:1px solid var(--adm-border); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
+                                <!-- Mock map grid pattern -->
+                                <div
+                                    style="position:absolute; inset:0; opacity:0.05; background-image: radial-gradient(var(--adm-sidebar) 1px, transparent 1px); background-size: 20px 20px;">
+                                </div>
+
+                                <div style="text-align:center; position:relative; z-index:2;">
+                                    <div style="font-size:3rem; font-weight:700; color:var(--adm-sidebar); line-height:1;"
+                                        id="stat-total-degrees">--</div>
+                                    <div
+                                        style="color:var(--adm-text-grey); font-size:0.9rem; font-weight:500; margin-top:0.5rem;">
+                                        Total Programs Managed</div>
+
+                                    <div style="margin-top:2rem; display:flex; justify-content:center; gap:2rem;">
+                                        <div>
+                                            <div style="font-size:1.5rem; font-weight:600; color:var(--adm-sidebar);"
+                                                id="stat-active-streams">--</div>
+                                            <div style="color:var(--adm-text-grey); font-size:0.75rem;">Active Streams
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div style="font-size:1.5rem; font-weight:600; color:var(--adm-teal);">
+                                                LocalStorage</div>
+                                            <div style="color:var(--adm-text-grey); font-size:0.75rem;">Data Persistence
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 2: MANAGE DATA TABLE -->
+                <section id="view-manage-degrees" class="admin-view">
+                    <div
+                        style="background: var(--c-white); border-radius: 20px; border: 1px solid rgba(0,0,0,0.05); overflow: hidden;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px;"></th>
+                                    <th>Program Title & Code</th>
+                                    <th>Industry Demand</th>
+                                    <th>Assessment Structure</th>
+                                    <th style="text-align: right; width: 60px;"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="degrees-table-body">
+                                <!-- Data injected here via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- VIEW 3: ADD NEW DATA FORM -->
+                <section id="view-add-degree" class="admin-view">
+                    <div
+                        style="background: var(--c-white); padding: 2.5rem; border-radius: 20px; border: 1px solid rgba(0,0,0,0.05); max-width: 800px;">
+                        <form id="add-degree-form">
+                            <h3
+                                style="margin-bottom: 2rem; color: var(--c-dark); padding-bottom: 1rem; border-bottom: 1px solid rgba(0,0,0,0.05);">
+                                Add New Degree Program</h3>
+
+                            <div class="form-group" style="margin-bottom: 1.5rem;">
+                                <label>Degree Name / Title</label>
+                                <input type="text" id="new-deg-title" class="clean-input"
+                                    placeholder="e.g. BSe (Hons) in Artificial Intelligence" required>
+                            </div>
+
+                            <div class="form-elements-grid"
+                                style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                                <div class="form-group">
+                                    <label>A-Level Stream</label>
+                                    <select id="new-deg-stream" required>
+                                        <option value="Arts">Arts</option>
+                                        <option value="Commerce">Commerce</option>
+                                        <option value="Physical Science">Physical Science</option>
+                                        <option value="Biological Science">Biological Science</option>
+                                        <option value="Technology">Technology</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Minimum Z-Score Required</label>
+                                    <input type="number" step="0.01" id="new-deg-zscore" class="clean-input"
+                                        placeholder="e.g. 1.25" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: 1.5rem;">
+                                <label>Offering Universities (Comma Separated)</label>
+                                <input type="text" id="new-deg-unis" class="clean-input"
+                                    placeholder="University of Moratuwa, University of Colombo..." required>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: 2.5rem;">
+                                <label>Potential Job Roles (Comma Separated)</label>
+                                <input type="text" id="new-deg-jobs" class="clean-input"
+                                    placeholder="Data Scientist, AI Engineer, ML Researcher..." required>
+                            </div>
+
+                            <!-- ADVANCED DATA SECTION -->
+                            <div class="advanced-section">
+                                <h4
+                                    style="color: var(--c-dark); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(0,0,0,0.05);">
+                                    Advanced Curriculum Details (Optional but Recommended)</h4>
+
+                                <div class="form-group" style="margin-bottom: 1.5rem;">
+                                    <label>Primary University for Deep View</label>
+                                    <input type="text" id="adv-primary-uni" class="clean-input"
+                                        placeholder="Which university's curriculum is being mapped here? (e.g. University of Colombo)">
+                                </div>
+
+                                <!-- Dynamic Modules -->
+                                <div class="dynamic-group">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                        <label style="margin: 0;">Course Modules / Year Plan</label>
+                                        <button type="button" class="btn-small-add" id="add-module-btn">+ Add
+                                            Year</button>
+                                    </div>
+                                    <div id="modules-container">
+                                        <div class="dynamic-row module-row">
+                                            <input type="text" class="clean-input mod-year"
+                                                placeholder="Year 1 (or Semester 1)" style="flex: 1;">
+                                            <input type="text" class="clean-input mod-topics"
+                                                placeholder="Topics (Comma Separated: Calculus, OOP...)"
+                                                style="flex: 2;">
+                                            <button type="button" class="btn-remove-row"
+                                                onclick="this.parentElement.remove()">✕</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Dynamic Assessments -->
+                                <div class="dynamic-group">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                        <label style="margin: 0;">Assessments & Grading</label>
+                                        <button type="button" class="btn-small-add" id="add-assessment-btn">+ Add
+                                            Assessment</button>
+                                    </div>
+                                    <div id="assessments-container">
+                                        <div class="dynamic-row assessment-row">
+                                            <input type="text" class="clean-input ass-type"
+                                                placeholder="Type (e.g. Written Exams)" style="flex: 2;">
+                                            <input type="text" class="clean-input ass-perc"
+                                                placeholder="Weight (e.g. 70%)" style="flex: 1;">
+                                            <button type="button" class="btn-remove-row"
+                                                onclick="this.parentElement.remove()">✕</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Career Details -->
+                                <div class="career-stats-grid"
+                                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label>Employment Rate</label>
+                                        <input type="text" id="adv-emp-rate" class="clean-input"
+                                            placeholder="e.g. 95% within 6 months">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label>Average Starting Salary</label>
+                                        <input type="text" id="adv-avg-sal" class="clean-input"
+                                            placeholder="e.g. Rs. 100,000 - Rs. 150,000">
+                                    </div>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 1.5rem;">
+                                    <label>Top Employers (Comma Separated)</label>
+                                    <input type="text" id="adv-employers" class="clean-input"
+                                        placeholder="WSO2, Dialog, MAS Holdings...">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 2.5rem;">
+                                    <label>Industry Demand Context</label>
+                                    <textarea id="adv-demand" class="clean-input" rows="3"
+                                        placeholder="Brief description of why this degree is valuable in the current market..."></textarea>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+                                <button type="reset" class="secondary-btn" style="margin-bottom: 0;">Clear Form</button>
+                                <button type="submit" class="btn-auth">Add Program to Database</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Required Data -->
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

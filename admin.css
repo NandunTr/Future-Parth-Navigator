@@ -1,0 +1,342 @@
+/* admin.css - Future Parth Refined Dashboard (BalanceCX Theme) */
+
+:root {
+    /* Color Palette matching Reference */
+    --adm-sidebar: #1A1F24;
+    --adm-sidebar-hover: #293038;
+    --adm-bg: #F3F4F6;
+    --adm-card: #FFFFFF;
+    --adm-teal: #4ADE80;       /* BalanceCX Primary Accent */
+    --adm-teal-light: #ECFDF5; /* Soft Green Bg */
+    --adm-text-dark: #1F2937;
+    --adm-text-grey: #6B7280;
+    --adm-border: #E5E7EB;
+    
+    /* Layout */
+    --sidebar-w: 260px;
+    --card-radius: 12px;
+}
+
+body {
+    background: var(--adm-bg);
+    margin: 0;
+    font-family: "Outfit", sans-serif;
+    color: var(--adm-text-dark);
+}
+
+/* --- Login Overlay (Untouched functionality, updated visuals) --- */
+.admin-login-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--adm-sidebar);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+.admin-login-overlay .glass-panel {
+    background: white;
+    border-radius: var(--card-radius);
+    padding: 3rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* --- Main Layout Grid --- */
+.admin-app {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--adm-bg);
+}
+
+/* --- Dark Sidebar --- */
+.admin-sidebar {
+    width: var(--sidebar-w);
+    background-color: var(--adm-sidebar);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 0;
+    border-right: 1px solid rgba(255,255,255,0.05); /* Slight edge */
+    flex-shrink: 0;
+    z-index: 10;
+}
+
+.sidebar-brand {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: white;
+}
+
+/* User Profile Block */
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    margin-bottom: 2rem;
+}
+.profile-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 0.9rem;
+}
+.profile-info { line-height: 1.2; }
+.profile-name { font-weight: 500; font-size: 0.95rem; }
+.profile-role { font-size: 0.75rem; color: #9CA3AF; margin-top:2px;}
+
+/* Nav Links */
+.sidebar-nav {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.5rem;
+    color: #9CA3AF;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    border-left: 3px solid transparent; /* Prepare for active border */
+}
+.nav-item:hover {
+    color: white;
+    background: var(--adm-sidebar-hover);
+}
+.nav-item.active {
+    color: var(--adm-teal);
+    border-left-color: var(--adm-teal);
+    background: rgba(74, 222, 128, 0.05);
+}
+.nav-item svg { width: 18px; height: 18px; }
+
+/* Logout */
+#logout-btn { color: #FCA5A5; margin-top: auto; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1rem;}
+#logout-btn:hover { color: #EF4444; background: rgba(239,68,68,0.05); }
+
+/* --- Main Content Area --- */
+.admin-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    position: relative;
+    padding: 1.5rem;
+}
+
+/* The Overlapping Teal Button Header */
+.admin-topbar {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    background: var(--adm-card);
+    border-radius: var(--card-radius);
+    margin-bottom: 1.5rem;
+    position: relative;
+    margin-left: -2.5rem; /* Creates the overlap effect seen in ref */
+    padding-left: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    z-index: 5;
+}
+.topbar-back-btn {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--adm-teal);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    margin-right: 1.5rem;
+    cursor: pointer;
+    border: none;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(74, 222, 128, 0.3);
+}
+.topbar-title-group {
+    display: flex; align-items: center; gap: 0.75rem;
+}
+.topbar-title {
+    font-size: 1.25rem; font-weight: 600; margin: 0; color: var(--adm-text-dark);
+}
+.topbar-badge {
+    background: var(--adm-bg);
+    color: var(--adm-text-grey);
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+/* Views */
+.admin-view { display: none; }
+.admin-view.active { display: block; animation: fade-in 0.3s ease; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- Reference UI Cards --- */
+.ref-card {
+    background: var(--adm-card);
+    border-radius: var(--card-radius);
+    border: 1px solid var(--adm-border);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+.ref-card-header {
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+    display: flex; justify-content: space-between; align-items: center;
+    color: var(--adm-text-dark);
+}
+
+/* Layout Grids */
+.overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Custom Alert/Factor Cards inside Overview */
+.factor-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--adm-border);
+}
+.factor-row:last-child { border-bottom: none; padding-bottom: 0; }
+.factor-left { display: flex; align-items: center; gap: 1rem; }
+.factor-icon { color: var(--adm-text-grey); }
+.factor-title { font-weight: 500; font-size: 0.9rem; }
+.factor-badge { 
+    background: #FEF08A; color: #854D0E; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; font-weight: 600;
+}
+.factor-time { font-size: 0.8rem; color: var(--adm-text-grey); }
+
+
+/* --- Tables (Matching BalanceCX design) --- */
+.admin-table {
+    width: 100%; border-collapse: collapse;
+}
+.admin-table th {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--adm-text-grey);
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--adm-border);
+    text-align: left;
+    background: #F9FAFB; /* Header background like reference */
+}
+.admin-table td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--adm-border);
+    vertical-align: middle;
+}
+.admin-table tbody tr:last-child td { border-bottom: none; }
+.admin-table tbody tr:hover { background: #F9FAFB; }
+
+/* Table specific UI elements */
+.table-checkbox {
+    width: 16px; height: 16px;
+    border: 2px solid #D1D5DB;
+    border-radius: 4px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-block;
+    vertical-align: middle;
+}
+.table-checkbox:checked {
+    background-color: var(--adm-teal);
+    border-color: var(--adm-teal);
+}
+
+.table-icon-group {
+    display: flex; align-items: center; gap: 1rem;
+}
+.t-icon {
+    width: 32px; height: 32px;
+    background: #E0F2FE; color: #0284C7;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: bold; overflow:hidden;
+}
+.t-icon img { width: 100%; height: 100%; object-fit: cover;}
+.t-title { font-weight: 600; color: var(--adm-text-dark); font-size:0.9rem;}
+.t-sub { font-size: 0.8rem; color: var(--adm-text-grey); }
+
+/* Progress Bars mimicking Reference Heating/Cooling */
+.t-bar-container { display: flex; align-items: center; gap: 0.5rem; }
+.t-bar-val { font-weight: 600; font-size: 0.85rem; width: 1.5rem;}
+.t-bar-track { 
+    height: 6px; width: 80px; 
+    background: #E5E7EB; border-radius: 3px; 
+    overflow: hidden; display: flex;
+}
+.t-bar-fill { height: 100%; border-radius: 3px; background: var(--adm-teal); }
+
+/* Chevrons & Action Buttons */
+.btn-chevron {
+    background: none; border: none; color: #9CA3AF; cursor: pointer; padding: 0.25rem; border-radius: 4px; display: flex; align-items: center; justify-content: center;
+}
+.btn-chevron:hover { color: var(--adm-text-dark); background: #F3F4F6;}
+
+/* --- Form Re-Styling --- */
+.clean-input, select, textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--adm-border);
+    border-radius: 8px;
+    background: white;
+    font-family: inherit; font-size: 0.9rem;
+    transition: all 0.2s;
+    box-sizing: border-box;
+    color: var(--adm-text-dark);
+}
+.clean-input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--adm-teal);
+    box-shadow: 0 0 0 3px var(--adm-teal-light);
+}
+.form-group label {
+    display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.5rem; color: var(--adm-text-dark);
+}
+.btn-auth {
+    background: var(--adm-sidebar); color: white; border: none;
+    padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 500; cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-auth:hover { background: var(--adm-sidebar-hover); }
+
+.secondary-btn {
+     background: white; border: 1px solid var(--adm-border); color: var(--adm-text-dark);
+     padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 500; cursor: pointer;
+}
+.secondary-btn:hover { background: #F9FAFB;}
+
+/* Advanced Form Dynamics */
+.advanced-section {
+    background: #F9FAFB;
+    border: 1px dashed #D1D5DB;
+    border-radius: var(--card-radius);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+.dynamic-row { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; }
+.btn-small-add {
+    background: var(--adm-teal-light); color: #166534; border: none;
+    padding: 4px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+}
+.btn-remove-row {
+    background: #FEE2E2; color: #EF4444; border: none;
+    width: 38px; height: 38px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink:0; font-size: 1.2rem; line-height:1;
+}
+
